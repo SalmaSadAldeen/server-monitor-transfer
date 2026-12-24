@@ -1,0 +1,47 @@
+[project]
+name = "server-monitor-transfer-backend"
+version = "0.1.0"
+description = "Server file transfer and monitoring API"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+# Async tests use the pytest plugin shipped with AnyIO (installed with FastAPI):
+# mark them with @pytest.mark.anyio. pytest-asyncio is not needed.
+
+[tool.ruff]
+target-version = "py312"
+line-length = 88
+src = ["."]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # Pyflakes
+    "I",     # import sorting
+    "B",     # flake8-bugbear
+    "UP",    # pyupgrade
+    "ASYNC", # blocking calls inside async code
+    "S",     # security checks
+    "SIM",   # simplifications
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]  # asserts and dummy credentials
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = [
+    "fastapi.Depends",
+    "fastapi.Query",
+    "fastapi.Header",
+    "fastapi.Cookie",
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
