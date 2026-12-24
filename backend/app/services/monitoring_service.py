@@ -17,7 +17,6 @@ from pathlib import Path
 import psutil
 from pydantic import BaseModel
 
-
 from app.schemas.monitoring import (
     CgroupMetrics,
     CpuMetrics,
